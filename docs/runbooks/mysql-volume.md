@@ -121,13 +121,13 @@ aws ec2 describe-snapshots --region eu-west-3 --snapshot-ids "$SNAP" --query 'Sn
 
 (To snapshot a different volume instead: `aws ec2 create-snapshot --volume-id "$OLD" --description "..."` then `aws ec2 wait snapshot-completed --snapshot-ids ...`.)
 
-The snapshot is billed by stored data (cents). Delete it a few weeks later, about 2026-12-15, once nobody needs the rollback:
+The snapshot is billed by stored data (cents). Delete it a few weeks later, about 2026-12-15, once nobody needs the rollback (done 2026-12-22, T-072):
 
 ```bash
 aws ec2 delete-snapshot --region eu-west-3 --snapshot-id snap-06959e64ad62b3259
 ```
 
-Once the volume is gone, the `removed { from = aws_ebs_volume.mysql_data }` block in `storage.tf` has nothing left to forget and can be dropped in a small PR (it is harmless until then; a plan with or without it is the same).
+Once the volume is gone, the `removed { from = aws_ebs_volume.mysql_data }` block in `storage.tf` has nothing left to forget and can be dropped in a small PR (done in T-072; a plan with or without it is the same).
 
 ## Rollback
 

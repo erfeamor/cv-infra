@@ -62,19 +62,6 @@ resource "aws_ebs_volume" "mysql_data_v2" {
   }
 }
 
-# The original 8 GiB volume (T-018). Forgotten, not destroyed: it stays in AWS,
-# detached, as the rollback until the human has checked the restore and
-# snapshots + deletes it (runbook). Without this block Terraform would plan to
-# destroy it (its prevent_destroy went away with its resource block). Delete
-# this block once the old volume is gone.
-removed {
-  from = aws_ebs_volume.mysql_data
-
-  lifecycle {
-    destroy = false
-  }
-}
-
 resource "aws_volume_attachment" "mysql_data" {
   # Ruling 2: device_name is the label Terraform/the EC2 API use for the
   # attachment request -- it is NOT what the guest kernel exposes. These are
